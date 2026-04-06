@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caption Generator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="header">
+          <h1>Caption Generator</h1>
+          <p class="sub">Topic + tone + platform. Get a caption, hashtags, and a hook.</p>
+        </header>
+
+        <form id="generateForm" class="form">
+          <label class="label" for="topicInput">Topic</label>
+          <input
+            id="topicInput"
+            name="topic"
+            type="text"
+            placeholder="e.g. coffee, gaming, travel..."
+            autocomplete="off"
+            required
+          />
+
+          <label class="label" for="platformSelect">Platform</label>
+          <select id="platformSelect" name="platform" class="platform-select">
+            <option value="instagram" selected>Instagram</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="youtube">YouTube</option>
+          </select>
+
+          <div class="tones">
+            <button type="button" class="tone-btn is-active" data-tone="funny">
+              Funny
+            </button>
+            <button type="button" class="tone-btn" data-tone="savage">
+              Savage
+            </button>
+            <button type="button" class="tone-btn" data-tone="aesthetic">
+              Aesthetic
+            </button>
+          </div>
+
+          <button id="generateBtn" class="primary" type="submit">
+            Generate
+          </button>
+
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+        </form>
+
+        <section class="output" aria-label="Generated output">
+          <div class="row">
+            <div class="tag">Hook</div>
+            <div class="valueStack">
+              <div id="hookText" class="value">-</div>
+              <div class="copyRow">
+                <button type="button" class="copy-btn" data-copy="hook">
+                  Copy
+                </button>
+                <span class="copied" data-copied-for="hook" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="tag">Caption</div>
+            <div class="valueStack">
+              <div id="captionText" class="value">-</div>
+              <div class="copyRow">
+                <button type="button" class="copy-btn" data-copy="caption">
+                  Copy
+                </button>
+                <span class="copied" data-copied-for="caption" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="tag">Hashtags</div>
+            <div class="valueStack">
+              <div id="hashtagsWrap" class="chips value"></div>
+              <div class="copyRow">
+                <button type="button" class="copy-btn" data-copy="hashtags">
+                  Copy
+                </button>
+                <span class="copied" data-copied-for="hashtags" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p class="hint">
+          Backend: <span class="mono">http://localhost:5000/generate</span>
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
